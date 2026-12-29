@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desa Wisata Curug Lestari — Portal Resmi Ekowisata Gunung Halimun</title>
+  <meta name="description" content="Portal informasi resmi Desa Wisata Curug Lestari: Air Terjun Curug Pelangi, Lembah Pinus Camping Ground, Saung Rasa Desa, Bukit Kabut Sunrise Point, galeri foto & video, peta rute, dan reservasi.">
+  <meta property="og:title" content="Desa Wisata Curug Lestari — Surga Alam Tersembunyi di Kaki Gunung Halimun">
+  <meta property="og:description" content="Jelajahi air terjun, camping pinus, kuliner khas Sunda, dan spot foto alam dalam satu portal terpusat.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts mengikuti DESIGN.md Google Stitch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@600;700&family=PT+Sans:wght@400;700&family=Red+Hat+Mono:wght@500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + Konfigurasi Token Stitch -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-on-primary-container/40 selection:text-light-primary">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-light-surface-container-lowest/95 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-md bg-light-primary text-light-on-primary group-hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[22px]">forest</span>
+        </span>
+        <div class="flex flex-col leading-tight">
+          <span class="font-headline text-[17px] md:text-[18px] font-bold text-light-primary">Curug Lestari</span>
+          <span class="text-[11px] font-label text-light-on-surface-variant tracking-wide uppercase">Desa Wisata</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation (6 Halaman Wajib) -->
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6">
+        <a href="#home" class="nav-link active text-[15px] text-light-on-surface-variant hover:text-light-primary">Home</a>
+        <a href="#tentang-kami" class="nav-link text-[15px] text-light-on-surface-variant hover:text-light-primary">Tentang Kami</a>
+        <a href="#foto-galery" class="nav-link text-[15px] text-light-on-surface-variant hover:text-light-primary">Foto Galery</a>
+        <a href="#video-galery" class="nav-link text-[15px] text-light-on-surface-variant hover:text-light-primary">Video Galery</a>
+        <a href="#google-map" class="nav-link text-[15px] text-light-on-surface-variant hover:text-light-primary">Google Map</a>
+        <a href="#kontak" class="nav-link text-[15px] text-light-on-surface-variant hover:text-light-primary">Kontak</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <a href="#kalkulator" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-[14px] font-bold hover:bg-light-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[18px]">calculate</span>
+          <span>Hitung Biaya</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[24px]" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <nav aria-label="Navigasi Mobile" class="px-4 py-3 flex flex-col gap-1">
+        <a href="#home" class="mobile-nav-link px-3 py-2.5 rounded-md font-bold text-light-primary bg-light-surface-container-low">Home</a>
+        <a href="#tentang-kami" class="mobile-nav-link px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">Tentang Kami</a>
+        <a href="#foto-galery" class="mobile-nav-link px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">Foto Galery</a>
+        <a href="#video-galery" class="mobile-nav-link px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">Video Galery</a>
+        <a href="#google-map" class="mobile-nav-link px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">Google Map</a>
+        <a href="#kontak" class="mobile-nav-link px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">Kontak</a>
+        <a href="#kalkulator" class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-bold">
+          <span class="material-symbols-outlined text-[18px]">calculate</span>
+          <span>Hitung Estimasi Biaya</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="home" class="relative bg-light-inverse-surface overflow-hidden">
+      <div class="relative min-h-[540px] md:min-h-[600px] lg:min-h-[640px] flex items-center">
+        <img src="assets/images/hero-desa.jpg" alt="Panorama pagi Desa Wisata Curug Lestari dengan sawah terasering, hutan pinus, dan air terjun di kaki Gunung Halimun"
+          class="absolute inset-0 w-full h-full object-cover object-center">
+        <div class="hero-scrim absolute inset-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+          <div class="max-w-2xl flex flex-col gap-5">
+            <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-primary-container/90 text-light-on-primary-container text-[13px] font-bold tracking-wide">
+              <span class="material-symbols-outlined text-[16px]">location_on</span>
+              Kaki Gunung Halimun • Jawa Barat
+            </span>
+            <h1 class="font-display text-[34px] sm:text-[44px] lg:text-[52px] font-bold text-white leading-[1.14] tracking-tight">
+              Surga Alam Tersembunyi di Kaki Gunung Halimun
+            </h1>
+            <p class="text-[16px] sm:text-[18px] text-white/90 leading-relaxed max-w-xl">
+              Temukan kesegaran air terjun Curug Pelangi, sejuknya camping hutan pinus, kelezatan kuliner khas Sunda di saung bambu, hingga lautan kabut pagi dari satu portal resmi desa wisata.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#destinasi" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-white font-bold text-[15px] hover:bg-light-primary-container transition-colors border border-white/15">
+                <span class="material-symbols-outlined text-[20px]">explore</span>
+                <span>Jelajahi Destinasi</span>
+              </a>
+              <a href="#google-map" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-white/95 text-light-primary font-bold text-[15px] hover:bg-light-surface-container-low transition-colors">
+                <span class="material-symbols-outlined text-[20px]">map</span>
+                <span>Lihat Peta</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Stats Bar -->
+    <section aria-label="Statistik Desa Wisata" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">landscape</span>
+          </span>
+          <div>
+            <p class="font-mono text-[20px] font-semibold text-light-on-surface tabular-nums leading-tight">4 Zona</p>
+            <p class="text-[13px] text-light-on-surface-variant">Destinasi Unggulan</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-tertiary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">elevation</span>
+          </span>
+          <div>
+            <p class="font-mono text-[20px] font-semibold text-light-on-surface tabular-nums leading-tight">1.250 mdpl</p>
+            <p class="text-[13px] text-light-on-surface-variant">Ketinggian Sejuk (18–24°C)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]">schedule</span>
+          </span>
+          <div>
+            <p class="font-mono text-[20px] font-semibold text-light-on-surface tabular-nums leading-tight">07.00–17.00</p>
+            <p class="text-[13px] text-light-on-surface-variant">Jam Wisata (Camping 24 Jam)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3.5">
+          <span class="w-11 h-11 rounded-md bg-light-surface-container-low text-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined icon-filled text-[24px]">star</span>
+          </span>
+          <div>
+            <p class="font-mono text-[20px] font-semibold text-light-on-surface tabular-nums leading-tight">4,8 / 5,0</p>
+            <p class="text-[13px] text-light-on-surface-variant">Dari 320+ Ulasan Pengunjung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinasi Unggulan (Filter + Detail Modal) -->
+    <section id="destinasi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div class="max-w-2xl">
+          <p class="text-[13px] font-bold uppercase tracking-wider text-light-secondary mb-1.5">Eksplorasi Terpusat</p>
+          <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Destinasi Unggulan Desa</h2>
+          <p class="text-[16px] text-light-on-surface-variant mt-2">Pilih kategori untuk menyaring lokasi, lalu klik kartu untuk melihat rincian fasilitas, jam buka, harga tiket, dan titik peta.</p>
+        </div>
+        <div id="dest-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori destinasi">
+          <button type="button" data-filter="Semua" class="filter-pill dest-filter active px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-[13px] font-bold transition-colors">Semua</button>
+          <button type="button" data-filter="Air Terjun" class="filter-pill dest-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Air Terjun</button>
+          <button type="button" data-filter="Camping" class="filter-pill dest-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Camping</button>
+          <button type="button" data-filter="Kuliner" class="filter-pill dest-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Kuliner</button>
+          <button type="button" data-filter="Spot Foto" class="filter-pill dest-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Spot Foto</button>
+        </div>
+      </div>
+
+      <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Dirender oleh js/app.js -->
+      </div>
+    </section>
+
+    <!-- Paket Wisata Pilihan -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[13px] font-bold uppercase tracking-wider text-light-primary mb-1.5">Rencana Perjalanan Praktis</p>
+            <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Paket Wisata Pilihan</h2>
+          </div>
+          <a href="#kalkulator" class="inline-flex items-center gap-1.5 text-[14px] font-bold text-light-primary hover:underline">
+            <span>Simulasikan biaya rombongan</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </a>
+        </div>
+        <div id="packages-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Dirender oleh js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimoni Pengunjung -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-[13px] font-bold uppercase tracking-wider text-light-secondary mb-1.5">Cerita Pengunjung</p>
+        <h2 class="font-headline text-[30px] md:text-[36px] font-bold text-light-on-surface leading-tight">Kesan dari Wisatawan</h2>
+      </div>
+      <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Dirender oleh js/app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== 2. TENTANG KAMI ==================== -->
+    <section id="tentang-kami" class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 flex flex-col gap-14">
+        <!-- Profil Desa & Pokdarwis -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img src="assets/images/jembatan-alam.jpg" alt="Jembatan bambu dan aliran sungai di kawasan hutan Desa Wisata Curug Lestari" loading="lazy"
+                class="w-full h-[320px] sm:h-[380px] object-cover">
+            </div>
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-light-surface-variant text-light-primary text-[12px] font-bold uppercase tracking-wider">
+              Tentang Kami
+            </span>
+            <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">
+              Dikelola Warga, Dijaga Bersama Alam
+            </h2>
+            <p class="text-[16px] text-light-on-surface-variant leading-relaxed">
+              <strong>Desa Wisata Curug Lestari</strong> adalah kawasan ekowisata berbasis masyarakat yang terletak di lereng kaki Gunung Halimun, Jawa Barat. Dikelola langsung oleh <strong>Kelompok Sadar Wisata (Pokdarwis) Curug Lestari</strong> bersama warga desa sejak tahun 2020.
+            </p>
+            <p class="text-[16px] text-light-on-surface-variant leading-relaxed">
+              Hadirnya portal informasi terpusat ini bertujuan memastikan setiap wisatawan mendapatkan informasi harga tiket yang transparan, panduan jalur yang akurat, serta mendukung UMKM kuliner dan jasa lokal tanpa perantara.
+            </p>
+
+            <!-- Visi & Misi Ringkas -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-5 rounded-lg bg-light-primary text-light-on-primary">
+                <h3 class="font-headline text-[19px] font-semibold mb-1.5">Visi</h3>
+                <p class="text-[14px] text-white/90 leading-relaxed">Menjadi desa wisata alam terdepan yang lestari, ramah keluarga, dan menggerakkan ekonomi warga secara berkelanjutan.</p>
+              </div>
+              <div class="p-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+                <h3 class="font-headline text-[19px] font-semibold text-light-primary mb-1.5">Misi</h3>
+                <ul class="text-[14px] text-light-on-surface-variant space-y-1.5 list-disc list-inside leading-relaxed">
+                  <li>Menyajikan informasi wisata terpusat & transparan.</li>
+                  <li>Menjaga kelestarian air terjun dan hutan pinus.</li>
+                  <li>Memberdayakan kuliner & pemandu lokal desa.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fasilitas Umum -->
+        <div>
+          <div class="max-w-2xl mb-7">
+            <h3 class="font-headline text-[26px] md:text-[32px] font-bold text-light-on-surface">Fasilitas Umum Kawasan</h3>
+            <p class="text-[15px] text-light-on-surface-variant mt-1.5">Seluruh area utama dirancang nyaman bagi wisatawan keluarga, komunitas kampus, maupun pengunjung harian.</p>
+          </div>
+          <div id="facilities-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Dirender oleh js/app.js -->
+          </div>
+        </div>
+
+        <!-- Tata Tertib & Etika Wisata -->
+        <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-secondary-container/40 text-light-secondary shrink-0">
+              <span class="material-symbols-outlined text-[24px]">verified_user</span>
+            </span>
+            <div>
+              <h3 class="font-headline text-[22px] md:text-[26px] font-bold text-light-on-surface">Tata Tertib &amp; Etika Wisatawan</h3>
+              <p class="text-[14px] text-light-on-surface-variant">Mari bersama menjaga kebersihan dan keselamatan selama berkunjung.</p>
+            </div>
+          </div>
+          <ul id="etiquette-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Dirender oleh js/app.js -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. FOTO GALERY ==================== -->
+    <section id="foto-galery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+        <div>
+          <p class="text-[13px] font-bold uppercase tracking-wider text-light-secondary mb-1.5">Dokumentasi Visual</p>
+          <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Foto Galery</h2>
+          <p class="text-[15px] text-light-on-surface-variant mt-1.5">
+            Klik foto untuk membuka tampilan penuh (lightbox). Menampilkan <span id="gallery-count" class="font-mono font-semibold text-light-primary tabular-nums">9</span> foto.
+          </p>
+        </div>
+        <div id="gallery-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori foto">
+          <button type="button" data-filter="Semua" class="filter-pill gallery-filter active px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-[13px] font-bold transition-colors">Semua</button>
+          <button type="button" data-filter="Air Terjun" class="filter-pill gallery-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Air Terjun</button>
+          <button type="button" data-filter="Camping" class="filter-pill gallery-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Camping</button>
+          <button type="button" data-filter="Kuliner" class="filter-pill gallery-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Kuliner</button>
+          <button type="button" data-filter="Spot Foto" class="filter-pill gallery-filter px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-[13px] font-bold hover:border-light-primary transition-colors">Spot Foto</button>
+        </div>
+      </div>
+
+      <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dirender oleh js/app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. VIDEO GALERY ==================== -->
+    <section id="video-galery" class="bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+        <div class="max-w-2xl mb-8">
+          <p class="text-[13px] font-bold uppercase tracking-wider text-light-primary mb-1.5">Cuplikan Perjalanan</p>
+          <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Video Galery</h2>
+          <p class="text-[15px] text-light-on-surface-variant mt-1.5">Tonton suasana langsung dari air terjun, area berkemah, kuliner saung, dan sunrise di Bukit Kabut. Video hanya dimuat saat tombol putar diklik agar halaman tetap ringan.</p>
+        </div>
+
+        <!-- Featured Video Banner -->
+        <div id="featured-video-container" class="mb-8"></div>
+
+        <!-- Grid Video Lainnya -->
+        <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. GOOGLE MAP ==================== -->
+    <section id="google-map" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+      <div class="max-w-2xl mb-8">
+        <p class="text-[13px] font-bold uppercase tracking-wider text-light-tertiary mb-1.5">Lokasi &amp; Navigasi</p>
+        <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Google Map &amp; Panduan Rute</h2>
+        <p class="text-[15px] text-light-on-surface-variant mt-1.5">Klik salah satu kartu destinasi untuk memfokuskan peta ke koordinat titik tersebut atau buka navigasi langsung di Google Maps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        <!-- Embed Google Maps -->
+        <div class="lg:col-span-7 flex flex-col rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <div class="px-5 py-3.5 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-tertiary">location_on</span>
+              <span id="active-map-title" class="font-bold text-[14px] text-light-on-surface truncate">Kawasan Utama — Desa Wisata Curug Lestari</span>
+            </div>
+            <span id="active-map-coords" class="font-mono text-[12px] text-light-tertiary bg-light-surface-container-lowest px-2.5 py-1 rounded-full border border-light-outline-variant tabular-nums">-6.7254, 106.6401</span>
+          </div>
+          <div class="relative w-full h-[360px] sm:h-[420px] bg-light-surface-container">
+            <iframe
+              id="google-map-iframe"
+              title="Peta Lokasi Desa Wisata Curug Lestari"
+              src="https://maps.google.com/maps?q=-6.7254,106.6401&z=14&output=embed"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+          </div>
+          <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-light-outline-variant bg-light-surface-container-lowest">
+            <p class="text-[13px] text-light-on-surface-variant">Alamat: Jl. Raya Lereng Halimun KM 7, Kec. Pamijahan, Kab. Bogor</p>
+            <a id="active-map-link" href="https://www.google.com/maps/search/?api=1&query=-6.7254,106.6401" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-light-primary text-white text-[13px] font-bold hover:bg-light-primary-container transition-colors">
+              <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+              <span>Buka di Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Titik Destinasi Interaktif -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div id="map-points-list" class="flex flex-col gap-3">
+            <!-- Dirender oleh js/app.js -->
+          </div>
+          <div class="mt-auto p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-start gap-3">
+            <span class="material-symbols-outlined text-light-secondary text-[22px] shrink-0 mt-0.5">local_parking</span>
+            <div class="text-[13px] text-light-on-surface-variant leading-relaxed">
+              <p class="font-bold text-light-on-surface mb-0.5">Tarif Parkir Resmi (Harian / Menginap)</p>
+              <p class="font-mono tabular-nums text-[12.5px]">Motor: Rp 5.000 / Rp 10.000 &nbsp;•&nbsp; Mobil: Rp 10.000 / Rp 25.000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Rute -->
+      <div>
+        <h3 class="font-headline text-[24px] font-bold text-light-on-surface mb-4">Panduan Akses &amp; Estimasi Perjalanan</h3>
+        <div id="routes-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Dirender oleh js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. KONTAK & KALKULATOR ==================== -->
+    <section id="kontak" class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 flex flex-col gap-12">
+        <div class="max-w-2xl">
+          <p class="text-[13px] font-bold uppercase tracking-wider text-light-secondary mb-1.5">Layanan Pengunjung</p>
+          <h2 class="font-headline text-[30px] md:text-[38px] font-bold text-light-on-surface leading-tight">Kontak &amp; Rencana Kunjungan</h2>
+          <p class="text-[15px] text-light-on-surface-variant mt-1.5">Hubungi Pokdarwis untuk pertanyaan jalur, reservasi rombongan camping, atau pesan paket liwetan sebelum tiba di lokasi.</p>
+        </div>
+
+        <!-- Info Kontak Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="eco-card p-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-md bg-light-primary text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">chat</span>
+            </span>
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-wide text-light-on-surface-variant">WhatsApp Pokdarwis</p>
+              <p class="font-mono text-[14px] font-semibold text-light-on-surface mt-0.5 tabular-nums">+62 812-3456-7890</p>
+              <p class="text-[12px] text-light-primary mt-1">Respon cepat 07.00–21.00</p>
+            </div>
+          </a>
+          <a href="mailto:halo@curuglestari.id" class="eco-card p-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-md bg-light-tertiary text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">mail</span>
+            </span>
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-wide text-light-on-surface-variant">Email Resmi</p>
+              <p class="text-[14px] font-bold text-light-on-surface mt-0.5 break-all">halo@curuglestari.id</p>
+              <p class="text-[12px] text-light-on-surface-variant mt-1">Untuk kunjungan sekolah/instansi</p>
+            </div>
+          </a>
+          <div class="p-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-md bg-light-secondary text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">photo_camera</span>
+            </span>
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-wide text-light-on-surface-variant">Instagram</p>
+              <p class="text-[14px] font-bold text-light-on-surface mt-0.5">@desacuruglestari</p>
+              <p class="text-[12px] text-light-on-surface-variant mt-1">Info cuaca &amp; debit air harian</p>
+            </div>
+          </div>
+          <div class="p-5 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-3.5">
+            <span class="w-10 h-10 rounded-md bg-light-primary-container text-white flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]">home_pin</span>
+            </span>
+            <div>
+              <p class="text-[12px] font-bold uppercase tracking-wide text-light-on-surface-variant">Pos Informasi</p>
+              <p class="text-[14px] font-bold text-light-on-surface mt-0.5">Kec. Pamijahan, Bogor</p>
+              <p class="text-[12px] text-light-on-surface-variant mt-1">Buka setiap hari 07.00–17.00 WIB</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Kontak + Kalkulator Estimasi Biaya -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Form Kontak & Reservasi -->
+          <div class="lg:col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-6 sm:p-8">
+            <h3 class="font-headline text-[24px] font-bold text-light-on-surface mb-1">Kirim Pesan / Tanya Reservasi</h3>
+            <p class="text-[14px] text-light-on-surface-variant mb-6">Isi formulir singkat berikut. Setelah tervalidasi, pesan dapat langsung diteruskan ke WhatsApp pengelola.</p>
+
+            <form id="contact-form" class="flex flex-col gap-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Nama Lengkap <span class="text-red-700">*</span></label>
+                  <input id="contact-name" name="name" type="text" required placeholder="Contoh: Raka Pratama"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface text-[15px] text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div>
+                  <label for="contact-phone" class="block text-[13px] font-bold text-light-on-surface mb-1.5">No. WhatsApp / Telepon <span class="text-red-700">*</span></label>
+                  <input id="contact-phone" name="phone" type="tel" required placeholder="0812xxxxxxxx"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface text-[15px] text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-topic" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Keperluan</label>
+                  <select id="contact-topic" name="topic"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface text-[15px] text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                    <option value="Informasi Umum & Rute">Informasi Umum &amp; Rute</option>
+                    <option value="Reservasi Camping Ground">Reservasi Camping Ground</option>
+                    <option value="Pesan Paket Wisata / Liwetan">Pesan Paket Wisata / Liwetan</option>
+                    <option value="Kunjungan Rombongan / Kampus">Kunjungan Rombongan / Kampus</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contact-date" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Rencana Tanggal</label>
+                  <input id="contact-date" name="date" type="date"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface text-[15px] text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Pesan / Pertanyaan <span class="text-red-700">*</span></label>
+                <textarea id="contact-message" name="message" rows="4" required placeholder="Tuliskan jumlah rombongan, kebutuhan tenda, atau pertanyaan Anda..."
+                  class="w-full rounded-md border-light-outline-variant bg-light-surface text-[15px] text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+              </div>
+
+              <div id="contact-feedback" class="hidden p-3.5 rounded-md text-[14px]" role="status"></div>
+
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-white text-[14px] font-bold hover:bg-light-primary-container transition-colors">
+                  <span class="material-symbols-outlined text-[19px]">send</span>
+                  <span>Kirim Pesan Sekarang</span>
+                </button>
+                <button type="button" id="send-wa-direct" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-surface-container-lowest border border-light-primary text-light-primary text-[14px] font-bold hover:bg-light-surface-container-low transition-colors">
+                  <span class="material-symbols-outlined text-[19px]">chat</span>
+                  <span>Lanjut ke WhatsApp</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Kalkulator Estimasi Biaya Kunjungan -->
+          <div id="kalkulator" class="lg:col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-6 sm:p-8 scroll-mt-24">
+            <div class="flex items-center gap-2.5 mb-1">
+              <span class="material-symbols-outlined text-light-secondary text-[24px]">calculate</span>
+              <h3 class="font-headline text-[22px] font-bold text-light-on-surface">Kalkulator Estimasi Biaya</h3>
+            </div>
+            <p class="text-[13.5px] text-light-on-surface-variant mb-5">Perkirakan budget perjalanan Anda secara cepat sebelum berangkat.</p>
+
+            <div class="flex flex-col gap-4">
+              <div>
+                <label for="calc-mode" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Jenis Kunjungan</label>
+                <select id="calc-mode" class="w-full rounded-md border-light-outline-variant bg-light-surface text-[14px] focus:border-light-primary focus:ring-light-primary">
+                  <option value="harian">Wisata Harian — Curug + Bukit Kabut (Rp 40.000/org)</option>
+                  <option value="camping">Camping Pinus Mandiri — 2H1M (Rp 50.000/org)</option>
+                  <option value="paket_sehari">Paket Jelajah Sehari + Liwet (Rp 85.000/org)</option>
+                  <option value="paket_camping">Paket Camping Lengkap 2H1M (Rp 150.000/org)</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="calc-people" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Jumlah Orang</label>
+                  <input id="calc-people" type="number" min="1" max="50" value="4"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface font-mono text-[15px] tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+                <div>
+                  <label for="calc-tents" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Sewa Tenda (Rp 75rb)</label>
+                  <input id="calc-tents" type="number" min="0" max="20" value="0"
+                    class="w-full rounded-md border-light-outline-variant bg-light-surface font-mono text-[15px] tabular-nums focus:border-light-primary focus:ring-light-primary">
+                </div>
+              </div>
+
+              <div>
+                <label for="calc-vehicle" class="block text-[13px] font-bold text-light-on-surface mb-1.5">Kendaraan / Parkir</label>
+                <select id="calc-vehicle" class="w-full rounded-md border-light-outline-variant bg-light-surface text-[14px] focus:border-light-primary focus:ring-light-primary">
+                  <option value="motor">Motor (Rp 5.000 harian / Rp 10.000 inap)</option>
+                  <option value="mobil" selected>Mobil (Rp 10.000 harian / Rp 25.000 inap)</option>
+                  <option value="none">Tanpa kendaraan pribadi (Rp 0)</option>
+                </select>
+              </div>
+
+              <!-- Ringkasan -->
+              <div class="mt-2 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant space-y-2 text-[14px]">
+                <div class="flex justify-between gap-2 text-light-on-surface-variant">
+                  <span>Tiket / Paket</span>
+                  <span id="calc-subtotal-tickets" class="font-mono tabular-nums text-light-on-surface">Rp 160.000</span>
+                </div>
+                <div class="flex justify-between gap-2 text-light-on-surface-variant">
+                  <span>Sewa Tenda Dome</span>
+                  <span id="calc-subtotal-tents" class="font-mono tabular-nums text-light-on-surface">Rp 0</span>
+                </div>
+                <div class="flex justify-between gap-2 text-light-on-surface-variant">
+                  <span>Parkir Kendaraan</span>
+                  <span id="calc-subtotal-parking" class="font-mono tabular-nums text-light-on-surface">Rp 10.000</span>
+                </div>
+                <div class="pt-2.5 border-t border-light-outline-variant flex items-baseline justify-between gap-2">
+                  <span class="font-bold text-light-on-surface">Estimasi Total</span>
+                  <span id="calc-total" class="font-mono text-[22px] font-semibold text-light-primary tabular-nums">Rp 170.000</span>
+                </div>
+                <p id="calc-per-person" class="text-[12px] text-light-on-surface-variant text-right font-mono tabular-nums">≈ Rp 42.500 / orang</p>
+              </div>
+
+              <button type="button" id="calc-send-wa" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-secondary text-white text-[14px] font-bold hover:opacity-95 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]">share</span>
+                <span>Kirim Estimasi ke WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="max-w-3xl">
+          <h3 class="font-headline text-[24px] md:text-[28px] font-bold text-light-on-surface mb-4">Pertanyaan yang Sering Diajukan (FAQ)</h3>
+          <div id="faq-list" class="flex flex-col gap-3">
+            <!-- Dirender oleh js/app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="lg:col-span-2 flex flex-col gap-3">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-[22px]">forest</span>
+          </span>
+          <span class="font-headline text-[20px] font-bold text-white">Desa Wisata Curug Lestari</span>
+        </div>
+        <p class="text-[14px] text-light-inverse-on-surface/80 max-w-md leading-relaxed">
+          Portal informasi resmi terpusat yang dikelola Pokdarwis Curug Lestari untuk mempromosikan air terjun, camping pinus, wisata kuliner, dan spot foto alam di kaki Gunung Halimun.
+        </p>
+        <p class="text-[12px] text-light-inverse-on-surface/60">
+          *Catatan: Data lokasi, kontak, dan tarif pada website ini merupakan studi kasus fiktif untuk proyek tugas kuliah Teknik Informatika — UMT.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-[14px] uppercase tracking-wider mb-3">Navigasi Halaman</h4>
+        <ul class="space-y-2 text-[14px] text-light-inverse-on-surface/80">
+          <li><a href="#home" class="hover:text-light-inverse-primary transition-colors">Home</a></li>
+          <li><a href="#tentang-kami" class="hover:text-light-inverse-primary transition-colors">Tentang Kami</a></li>
+          <li><a href="#foto-galery" class="hover:text-light-inverse-primary transition-colors">Foto Galery</a></li>
+          <li><a href="#video-galery" class="hover:text-light-inverse-primary transition-colors">Video Galery</a></li>
+          <li><a href="#google-map" class="hover:text-light-inverse-primary transition-colors">Google Map</a></li>
+          <li><a href="#kontak" class="hover:text-light-inverse-primary transition-colors">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-white text-[14px] uppercase tracking-wider mb-3">Informasi Cepat</h4>
+        <ul class="space-y-2 text-[14px] text-light-inverse-on-surface/80">
+          <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-light-inverse-primary mt-0.5">location_on</span>Kec. Pamijahan, Kab. Bogor, Jawa Barat</li>
+          <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-light-inverse-primary mt-0.5">schedule</span>07.00 – 17.00 WIB (Camping 24 Jam)</li>
+          <li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-light-inverse-primary mt-0.5">call</span><span class="font-mono tabular-nums">+62 812-3456-7890</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-light-inverse-on-surface/70">
+        <p>© 2026 Desa Wisata Curug Lestari. Seluruh hak cipta dilindungi.</p>
+        <p>Dibuat oleh Muhammad Firli Zakaria • IF Semester 5 C2 UMT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: DETAIL DESTINASI ==================== -->
+  <div id="destination-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="dest-modal-title">
+    <div class="modal-panel bg-light-surface-container-lowest rounded-xl border border-light-outline-variant max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="relative">
+        <img id="dest-modal-img" src="" alt="" class="w-full h-56 sm:h-64 object-cover">
+        <button type="button" data-close-modal="destination-modal" aria-label="Tutup detail destinasi"
+          class="absolute top-3 right-3 w-10 h-10 rounded-full bg-white/95 text-light-on-surface flex items-center justify-center shadow hover:bg-white">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+        <span id="dest-modal-category" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-[12px] font-bold bg-light-primary text-white"></span>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h3 id="dest-modal-title" class="font-headline text-[24px] sm:text-[26px] font-bold text-light-on-surface"></h3>
+            <p id="dest-modal-subtitle" class="text-[14px] text-light-on-surface-variant"></p>
+          </div>
+          <span id="dest-modal-price" class="font-mono text-[15px] font-semibold text-light-primary bg-light-surface-container-low px-3 py-1.5 rounded-md tabular-nums"></span>
+        </div>
+
+        <p id="dest-modal-desc" class="text-[15px] text-light-on-surface-variant leading-relaxed"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-[13px]">
+          <div class="p-3 rounded-md bg-light-surface-container-low">
+            <p class="text-light-on-surface-variant mb-0.5">Jam Operasional</p>
+            <p id="dest-modal-hours" class="font-bold text-light-on-surface"></p>
+          </div>
+          <div class="p-3 rounded-md bg-light-surface-container-low">
+            <p class="text-light-on-surface-variant mb-0.5">Akses / Durasi</p>
+            <p id="dest-modal-duration" class="font-bold text-light-on-surface"></p>
+          </div>
+          <div class="p-3 rounded-md bg-light-surface-container-low col-span-2 sm:col-span-1">
+            <p class="text-light-on-surface-variant mb-0.5">Koordinat</p>
+            <p id="dest-modal-coords" class="font-mono font-semibold text-light-tertiary tabular-nums"></p>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-[14px] text-light-on-surface mb-2">Fasilitas Tersedia</h4>
+          <div id="dest-modal-facilities" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="p-3.5 rounded-md bg-light-secondary-container/25 border border-light-secondary/20 text-[13.5px] text-light-on-surface">
+          <span class="font-bold text-light-secondary">Tips Berkunjung:</span>
+          <span id="dest-modal-tips"></span>
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-2.5 pt-2 border-t border-light-outline-variant">
+          <button type="button" data-close-modal="destination-modal" class="px-4 py-2.5 rounded-md border border-light-outline-variant text-[14px] font-bold text-light-on-surface hover:bg-light-surface-container-low">Tutup</button>
+          <a id="dest-modal-map-btn" href="#google-map" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-light-primary text-white text-[14px] font-bold hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]">map</span>
+            <span>Lihat di Peta</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LIGHTBOX FOTO ==================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Galeri">
+    <div class="modal-panel relative max-w-4xl w-full flex flex-col gap-3">
+      <div class="flex items-center justify-between text-white px-1">
+        <span id="lightbox-counter" class="font-mono text-[13px] tabular-nums bg-white/15 px-3 py-1 rounded-full">1 / 9</span>
+        <button type="button" data-close-modal="lightbox-modal" aria-label="Tutup lightbox"
+          class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+      </div>
+      <div class="relative rounded-lg overflow-hidden bg-black flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="w-full max-h-[68vh] object-contain">
+        <button id="lightbox-prev" type="button" aria-label="Foto sebelumnya"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[26px]">chevron_left</span>
+        </button>
+        <button id="lightbox-next" type="button" aria-label="Foto berikutnya"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[26px]">chevron_right</span>
+        </button>
+      </div>
+      <div class="bg-light-inverse-surface/95 text-white rounded-lg px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 id="lightbox-title" class="font-headline text-[18px] font-semibold"></h3>
+          <p id="lightbox-caption" class="text-[13.5px] text-white/80 mt-0.5"></p>
+        </div>
+        <span id="lightbox-meta" class="shrink-0 self-start sm:self-center text-[12px] font-bold px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VIDEO PLAYER ==================== -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-panel bg-light-inverse-surface text-white rounded-xl max-w-3xl w-full overflow-hidden border border-white/15 shadow-2xl">
+      <div class="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+        <div class="min-w-0 pr-3">
+          <span id="video-modal-cat" class="text-[11px] font-bold uppercase tracking-wider text-light-inverse-primary"></span>
+          <h3 id="video-modal-title" class="font-headline text-[18px] font-semibold truncate"></h3>
+        </div>
+        <button type="button" data-close-modal="video-modal" aria-label="Tutup pemutar video"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+      <div class="aspect-video bg-black w-full">
+        <iframe id="video-modal-iframe" class="w-full h-full border-0" title="Pemutar Video Promosi" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="px-5 py-4 text-[13.5px] text-white/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <p id="video-modal-summary"></p>
+        <span id="video-modal-duration" class="font-mono text-[12px] text-light-inverse-primary shrink-0 tabular-nums"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
